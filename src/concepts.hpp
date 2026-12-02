@@ -123,6 +123,13 @@ struct IsPresentInAliasHelper<T, Pack<Us...>> final : std::true_type
 template<typename T, typename U>
 concept IsPresentInAlias = internal::IsPresentInAliasHelper<T, U>::value;
 
+/**
+ * @brief Satisfied if parameter pack `Ts` is empty (has no elements).
+ * @tparam Ts Parameter pack to check.
+ */
+template<typename... Ts>
+concept IsPackEmpty = sizeof...(Ts) == 0;
+
 } // namespace rh
 
 #endif // ROUNDHELL_CONCEPTS_HPP
