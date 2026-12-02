@@ -61,6 +61,17 @@ concept ConcretePointerLike =
 template<typename T>
 concept SdlTexturePointerLike = ConcretePointerLike<T, SDL_Texture>;
 
+/**
+ * @brief Satisfied if type `T` is in parameter pack `Us`.
+ *
+ * @note In case of empty pack concept is always *not* satisfied (evaluates to `false`).
+ *
+ * @tparam T Type to check.
+ * @tparam Us Parameter pack to check against.
+ */
+template<typename T, typename... Us>
+concept IsPresent = (std::same_as<T, Us> || ...);
+
 } // namespace rh
 
 #endif // ROUNDHELL_CONCEPTS_HPP
