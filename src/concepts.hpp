@@ -11,6 +11,8 @@
 
 #include <SDL3/SDL_render.h>
 
+#include "utils.hpp"
+
 /** @cond INTERNAL */
 namespace rh::internal {
 
@@ -71,6 +73,55 @@ concept SdlTexturePointerLike = ConcretePointerLike<T, SDL_Texture>;
  */
 template<typename T, typename... Us>
 concept IsPresent = (std::same_as<T, Us> || ...);
+
+/** @internal */
+
+namespace internal {
+
+/**
+ * @brief `IsPresentInAlias` helper's base case - always false.
+ * @tparam T Type to check.
+ * @tparam Us Parameter pack to check against.
+ */
+template<typename T, typename... Us>
+struct IsPresentInAliasHelper final : std::false_type
+{
+};
+
+/**
+ * @brief `IsPresentInAlias` helper's specialization for `Pack` type - true only if `T` is present in `Us`.
+ * @tparam T Type to check.
+ * @tparam Us Parameter pack to check against.
+ */
+template<typename T, typename... Us>
+	requires IsPresent<T, Us...>
+struct IsPresentInAliasHelper<T, Pack<Us...>> final : std::true_type
+{
+};
+
+} // namespace internal
+
+/** @endinternal */
+
+/**
+ * @brief Satisfied if given type `T` is present in `Pack` type alias `U`.
+ *
+ * For example:
+ *
+ * @code
+ * template<typename... Types>
+ * struct Foo {
+ *     using Packed = rh::Pack<Types...>;
+ * };
+ * static_assert(  rh::IsPresentInAlias<bool, Foo<int, bool, float>::Packed>);
+ * static_assert(! rh::IsPresentInAlias<void, Foo<int, bool, float>::Packed>);
+ * @endcode
+ *
+ * @tparam T Type to check.
+ * @tparam U Parameter pack alias (created with `Pack` helper).
+ */
+template<typename T, typename U>
+concept IsPresentInAlias = internal::IsPresentInAliasHelper<T, U>::value;
 
 } // namespace rh
 
