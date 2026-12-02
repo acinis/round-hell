@@ -124,6 +124,16 @@ constexpr auto to_fseconds(Uint64 value) noexcept -> float;
 constexpr auto to_fmilliseconds(Uint64 value) noexcept -> float;
 constexpr auto to_fminutes(Uint64 value) noexcept -> float;
 
+/*
+ * @brief Helper for aliasing parameter packs.
+ *
+ * @sa IsPresentInAlias
+ */
+template<typename...>
+struct Pack final
+{
+};
+
 } // namespace rh
 
 #include "utils.ipp"
