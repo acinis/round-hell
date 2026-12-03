@@ -55,5 +55,25 @@ TEST_CASE("Utils", "[utils]")
 		// Extra test with different unsigned integral type.
 		REQUIRE(rh::uround<unsigned char>(76.77777) == static_cast<unsigned char>(77));
 	}
+
+	// Only basic properties are tested (in rather naive way).
+	SECTION("hash_combine()")
+	{
+		REQUIRE(rh::hash_combine(0x1234, 0xABCD) != rh::hash_combine(0xABCD, 0x1234));
+
+		REQUIRE(rh::hash_combine(0x1234, 0xABCD) != 0x1234);
+		REQUIRE(rh::hash_combine(0x1234, 0xABCD) != 0xABCD);
+
+		REQUIRE(rh::hash_combine(0x1234, 0x1234) != 0x1234);
+		REQUIRE(rh::hash_combine(0x1234, 0x1234) != 0);
+
+		REQUIRE(rh::hash_combine(0x1234, 0) != 0x1234);
+		REQUIRE(rh::hash_combine(0, 0x1234) != 0x1234);
+
+		REQUIRE(rh::hash_combine(0x1234, 0) != 0);
+		REQUIRE(rh::hash_combine(0, 0x1234) != 0);
+
+		REQUIRE(rh::hash_combine(0, 0) != 0);
+	}
 }
 

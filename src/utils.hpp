@@ -1,7 +1,9 @@
 #ifndef ROUNDHELL_UTILS_HPP
 #define ROUNDHELL_UTILS_HPP
 
+#include <bit>
 #include <concepts>
+#include <cstddef>
 #include <optional>
 #include <source_location>
 #include <string>
@@ -133,6 +135,41 @@ template<typename...>
 struct Pack final
 {
 };
+
+/**
+ * @brief Combine two hashes together.
+ * @param h1 First hash to combine.
+ * @param h2 Second hash to combine.
+ * @return New hash created from combining function arguments.
+ */
+constexpr auto hash_combine(std::size_t h1, std::size_t h2) noexcept -> std::size_t
+{
+	const auto s = sizeof(std::size_t);
+
+	// Bit rotations are based on size of `std::size_t` type (and will not exceed its maximum bit-width).
+	auto r1 = s * 5;
+	auto r2 = s * 7;
+
+	// `e` is based on mathematical constant e.
+	auto e = std::size_t{0};
+	switch (s)
+	{
+		case 8:
+			e = 0x224F'3E07'2828'86CC;
+			break;
+		case 4:
+			e = 0x224F'3E07;
+			break;
+		default:
+			// 16-bit (minimum for `std::size_t`).
+			e = 0x224F;
+			break;
+	}
+
+	auto result = std::rotl(h1, r1) ^ std::rotr(h2, r2) ^ e;
+
+	return result;
+}
 
 } // namespace rh
 
