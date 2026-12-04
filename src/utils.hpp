@@ -4,13 +4,13 @@
 #include <bit>
 #include <concepts>
 #include <cstddef>
+#include <functional>
 #include <optional>
 #include <source_location>
 #include <string>
 #include <string_view>
-#include <vector>
-
 #include <type_traits>
+#include <vector>
 
 #include <SDL3/SDL_rect.h>
 
@@ -23,6 +23,14 @@
  * @param x Unused variable.
  */
 #define RH_UNUSED(x) (void)(x)
+
+#define RH_MAKE_SCOPED_ENUM_STD_HASHABLE(T) \
+	template<> \
+	struct std::hash<T> { \
+		auto operator()(const T& k) const noexcept -> std::size_t { \
+			return static_cast<std::underlying_type_t<std::remove_cvref_t<decltype(k)>>>(k); \
+		} \
+	}
 
 namespace rh {
 
