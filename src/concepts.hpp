@@ -130,6 +130,12 @@ concept IsPresentInAlias = internal::IsPresentInAliasHelper<T, U>::value;
 template<typename... Ts>
 concept IsPackEmpty = sizeof...(Ts) == 0;
 
+template<typename T>
+concept IsStdHashable = requires(T a)
+{
+	{ std::hash<T>{}(a) } -> std::same_as<std::size_t>;
+};
+
 } // namespace rh
 
 #endif // ROUNDHELL_CONCEPTS_HPP
