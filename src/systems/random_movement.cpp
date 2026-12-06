@@ -1,5 +1,9 @@
 #include "systems/random_movement.hpp"
 
+#include <entt/core/hashed_string.hpp>
+#include <entt/core/type_traits.hpp>
+using namespace entt::literals;
+
 #include <glm/glm.hpp>
 
 #include "utils.hpp"
@@ -72,7 +76,7 @@ auto RandomMovement::run(Uint64 dt, entt::registry& registry, entt::entity top) 
 		return;
 	}
 
-	auto view = registry.view<C::Movement>();
+	auto view = registry.view<C::Movement, entt::tag<"RandomMovement"_hs>>();
 
 	for (auto &&[entity, c_movement] : view.each()) {
 

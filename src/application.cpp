@@ -15,6 +15,7 @@ using namespace std::string_literals;
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_pixels.h>
 
+#include <entt/core/type_traits.hpp>
 using namespace entt::literals;
 
 // For getting version infos
@@ -239,6 +240,7 @@ auto Application::_mockup_swarm(std::size_t swarm_size) -> void
 		);
 
 		_registry.emplace<C::Movement>(entity, speeds[i % speeds.size()]);
+		_registry.emplace<entt::tag<"RandomMovement"_hs>>(entity);
 	}
 }
 
